@@ -1,0 +1,22 @@
+# WhatGenerationAmI (https://whatgenerationami.maharashtraboardsolutions.net/)
+
+> 100% client-side birth-year generation calculator (1901 to 2039), Pew Research vs McCrindle vs US Census framework switcher, named micro-generation cusp detector, cultural mindset quiz, family comparator, and 74-language portal.
+
+## Core Tools & Cohort References
+- [What Generation Am I Calculator](https://whatgenerationami.maharashtraboardsolutions.net/): Birth-year lookup (1901 to 2039), 2026 age brackets, Pew vs McCrindle vs Census comparison, Generation Jones/Xennial/Zillennial/Zalpha cusp detection, and PNG Generation Card export.
+- [Generation Chart](https://whatgenerationami.maharashtraboardsolutions.net/generation-chart/): Filterable 1901 to 2039 timeline matrix with Pew vs McCrindle comparison and CSV download.
+- [Generation Quiz](https://whatgenerationami.maharashtraboardsolutions.net/generation-quiz/): 10-question cultural mindset quiz with weighted affinity bars and PNG Quiz Card export.
+- [Cusp Generations Calculator](https://whatgenerationami.maharashtraboardsolutions.net/cusp-generations/): Dedicated analyzer for Generation Jones (1954 to 1965), Xennials (1977 to 1983), Zillennials (1993 to 1998), and Zalphas (2010 to 2013).
+- [Family & Team Generation Comparator](https://whatgenerationami.maharashtraboardsolutions.net/family-generation-comparator/): Compare 2 to 8 birth years sorted eldest to youngest with adjacent age gaps and cross-generation insights.
+- [Generations by Birth Year (1920 to 2026)](https://whatgenerationami.maharashtraboardsolutions.net/generations-by-birth-year/): Searchable 107-year single-year table with boundary distance inspector.
+- [Gen Beta Years (2025 to 2039)](https://whatgenerationami.maharashtraboardsolutions.net/gen-beta-years/): Birth years, 2026 ages, and AI-era milestones for Generation Beta.
+- [Gen Alpha Years](https://whatgenerationami.maharashtraboardsolutions.net/gen-alpha-years/): 2013 to 2024 (Pew alignment) vs 2010 to 2024 (McCrindle), Zalpha cusp, and 2026 ages.
+- [Gen Z Years (1997 to 2012)](https://whatgenerationami.maharashtraboardsolutions.net/gen-z-years/): Exact birth years, 14 to 29 age span in 2026, Zillennials, and cutoff facts.
+- [Millennial Years (1981 to 1996)](https://whatgenerationami.maharashtraboardsolutions.net/millennial-years/): Elder Millennials, 30 to 45 age span in 2026, Xennials, and Zillennials.
+- [Gen X Years (1965 to 1980)](https://whatgenerationami.maharashtraboardsolutions.net/gen-x-years/): Latchkey Generation timeline, 46 to 61 age span in 2026, and cusp intersections.
+- [Baby Boomers, Silent & Greatest Generations](https://whatgenerationami.maharashtraboardsolutions.net/baby-boomers-years/): 1946 to 1964 Boomers, 1928 to 1945 Silent, 1901 to 1927 Greatest, and Generation Jones.
+
+## Trust & Legal
+- Creator: Akshay Pimple (https://akshaypimple8805.github.io/)
+- Contact: marathijosh143@gmail.com
+- Privacy: Zero server uploads; all birth-year calculations, quiz scores, and PNG canvas renders stay inside local browser memory.
