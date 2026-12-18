@@ -602,8 +602,10 @@
     function renderChart() {
       var rows = Engine.buildGenerationChartRows(currentFw, NOW_YEAR);
       var q = filterInput ? filterInput.value.trim().toLowerCase() : "";
+      var qYear = /^\d{4}$/.test(q) ? parseInt(q, 10) : null;
       visibleRows = rows.filter(function (r) {
         if (!q) return true;
+        if (qYear !== null && qYear >= r.startYear && qYear <= r.endYear) return true;
         var hay = [r.name, r.shortName, r.altName, r.spanLabel, r.ageRangeLabel, r.milestoneTag, r.cuspOverlap.join(" "), r.traits.join(" ")].join(" ").toLowerCase();
         return hay.indexOf(q) !== -1;
       });
