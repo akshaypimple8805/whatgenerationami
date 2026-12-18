@@ -1,9 +1,9 @@
-const CACHE_NAME = "wgacalc-cfbab149";
+const CACHE_NAME = "wgacalc-8902d47b";
 const PRECACHE = [
   "/",
-  "/styles.css?v=cfbab149",
-  "/assets/js/gen-engine.js?v=cfbab149",
-  "/assets/js/gen-ui.js?v=cfbab149",
+  "/styles.css?v=8902d47b",
+  "/assets/js/gen-engine.js?v=8902d47b",
+  "/assets/js/gen-ui.js?v=8902d47b",
   "/manifest.webmanifest"
 ];
 

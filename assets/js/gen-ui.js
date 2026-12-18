@@ -116,6 +116,32 @@
     return document.getElementById(id) || document.querySelector("#tool-shell input, #tool-shell button");
   }
 
+  function pulseHighlight(el) {
+    if (!el) return;
+    el.classList.remove("tool-spotlight");
+    void el.offsetWidth;
+    el.classList.add("tool-spotlight");
+    setTimeout(function () {
+      el.classList.remove("tool-spotlight");
+    }, 1100);
+  }
+
+  function landOnResult(targetEl, extraHighlightEl) {
+    if (!targetEl) return;
+    var header = document.getElementById("site-header");
+    var offset = (header ? header.offsetHeight : 76) + 12;
+    var top = Math.max(0, targetEl.getBoundingClientRect().top + window.pageYOffset - offset);
+    try {
+      window.scrollTo({ top: top, behavior: "smooth" });
+    } catch (e) {
+      window.scrollTo(0, top);
+    }
+    pulseHighlight(targetEl);
+    if (extraHighlightEl && extraHighlightEl !== targetEl) {
+      pulseHighlight(extraHighlightEl);
+    }
+  }
+
   function focusToolWorkspace() {
     var shell = document.getElementById("tool-shell");
     if (!shell) return false;
@@ -124,12 +150,7 @@
     } catch (e) {
       shell.scrollIntoView();
     }
-    shell.classList.remove("tool-spotlight");
-    void shell.offsetWidth;
-    shell.classList.add("tool-spotlight");
-    setTimeout(function () {
-      shell.classList.remove("tool-spotlight");
-    }, 1100);
+    pulseHighlight(shell);
 
     var target = getFirstInteractiveInput();
     if (target && typeof target.focus === "function") {
@@ -396,6 +417,7 @@
     var cardBtn = document.getElementById("btn-download-card");
     var shareBtn = document.getElementById("btn-share-link");
     var resetBtn = document.getElementById("btn-reset-all");
+    var resultBoard = document.querySelector("#tool-shell .result-board");
 
     var currentFw = "pew";
     var lastResult = null;
@@ -505,12 +527,26 @@
 
     if (yearInput) {
       yearInput.addEventListener("input", renderLookup);
+      yearInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          renderLookup();
+          landOnResult(resultBoard);
+        }
+      });
     }
 
     for (var i = 0; i < fwButtons.length; i += 1) {
       fwButtons[i].addEventListener("click", function () {
-        setActiveFramework(this.getAttribute("data-framework"));
+        var fw = this.getAttribute("data-framework");
+        setActiveFramework(fw);
         renderLookup();
+        var verdictId = fw === "pew" ? "verdict-pew" : (fw === "mccrindle" ? "verdict-mccrindle" : "");
+        var verdictEl = verdictId ? document.getElementById(verdictId) : null;
+        var verdictCard = verdictEl ? verdictEl.parentElement : null;
+        landOnResult(resultBoard, verdictCard);
+        if (!lastResult) {
+          showToast(tr("ready_prompt", "Enter any birth year above or tap a quick boundary pill to see your generation."));
+        }
       });
     }
 
@@ -519,6 +555,7 @@
         var yr = this.getAttribute("data-year-preset");
         if (yearInput) yearInput.value = yr;
         renderLookup();
+        landOnResult(resultBoard);
       });
     }
 
@@ -660,6 +697,7 @@
           fwTabs[j].setAttribute("aria-pressed", active ? "true" : "false");
         }
         renderChart();
+        landOnResult(tbody ? tbody.closest(".table-wrap") : null);
       });
     }
 
@@ -1055,7 +1093,10 @@
     }
 
     if (compareBtn) {
-      compareBtn.addEventListener("click", runCompare);
+      compareBtn.addEventListener("click", function () {
+        runCompare();
+        landOnResult(document.getElementById("family-verdict-banner"));
+      });
     }
 
     for (var i = 0; i < fwBtns.length; i += 1) {
@@ -1067,6 +1108,7 @@
           fwBtns[j].setAttribute("aria-pressed", act ? "true" : "false");
         }
         runCompare();
+        landOnResult(document.getElementById("family-verdict-banner"));
       });
     }
 
